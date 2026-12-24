@@ -6,6 +6,7 @@ import HoldfastCore
 @main
 struct HoldfastApp: App {
     @State private var model = AppModel()
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     #if DEBUG
     /// Dev hook (debug builds only): `-forceDark YES` previews dark mode without changing the system setting.
@@ -21,7 +22,11 @@ struct HoldfastApp: App {
                 .frame(minWidth: 760, minHeight: 600)
                 .tint(Theme.accent)
                 .preferredColorScheme(Self.forcedScheme)
-                .task { model.start() }
+                .task {
+                    model.start()
+                    DockPresence.shared.blockIsActive = { [model] in model.activeBlock != nil }
+                    DockPresence.shared.start()
+                }
         }
         .defaultSize(width: 900, height: 700)
         .commands {

@@ -71,8 +71,8 @@ struct MenuBarContent: View {
             Divider()
             HStack {
                 Button("Open Holdfast") {
+                    DockPresence.shared.showApp()
                     openWindow(id: "main")
-                    NSApp.activate(ignoringOtherApps: true)
                 }
                 Spacer()
                 Button("Quit") { NSApp.terminate(nil) }
